@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "economycraft-placeholder",
+  "version": "${version}",
+
+  "name": "EconomyCraft Placeholder",
+
+  "description": "Adds TAB placeholders for EconomyCraft.",
+
+  "authors": [
+    "khang"
+  ],
+
+  "license": "MIT",
+
+  "environment": "server",
+
+  "entrypoints": {
+    "server": [
+      "com.khang.economycraftplaceholder.EconomyCraftPlaceholder"
+    ]
+  },
+
+  "depends": {
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabricloader": ">=0.17.2",
+    "fabric-api": "*",
+    "economycraft": "*",
+    "tab": "*"
+  }
+}

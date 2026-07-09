@@ -1,0 +1,78 @@
+plugins {
+    id "fabric-loom" version "1.13.4"
+    id "maven-publish"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+
+    maven {
+        url = "https://repo.codemc.io/repository/maven-public/"
+    }
+
+    maven {
+        url = "https://maven.fabricmc.net/"
+    }
+
+    flatDir {
+        dirs "libs"
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // EconomyCraft
+    modImplementation name: "economycraft"
+
+    // TAB API
+    compileOnly files("libs/TAB v6.0.1.jar")
+}
+
+processResources {
+    inputs.property "version", version
+
+    filesMatching("fabric.mod.json") {
+        expand([
+            version: version
+        ])
+    }
+}
+
+java {
+    withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${archivesName.get()}" }
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
